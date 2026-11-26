@@ -1,0 +1,332 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="login-page" class="page active">
+        <div class="login-shell">
+            <section class="login-showcase">
+                <span class="eyebrow">Campus operations hub</span>
+                <h1>Student Management System</h1>
+                <p>Keep students, courses, grades, attendance, and announcements in one clean workspace.</p>
+                <div class="showcase-grid">
+                    <article class="showcase-card">
+                        <span class="showcase-label">Students</span>
+                        <strong>Profiles and status tracking</strong>
+                    </article>
+                    <article class="showcase-card">
+                        <span class="showcase-label">Courses</span>
+                        <strong>Schedules, lecturers, and records</strong>
+                    </article>
+                    <article class="showcase-card">
+                        <span class="showcase-label">Insights</span>
+                        <strong>Quick access to daily activity</strong>
+                    </article>
+                </div>
+            </section>
+
+            <div class="login-container">
+                <div class="login-header">
+                    <span class="eyebrow">Secure sign in</span>
+                    <h2>Welcome back</h2>
+                    <p>Use a demo account below to preview each role.</p>
+                </div>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+
+                <div class="login-hint">
+                    <p><strong>Demo Credentials</strong></p>
+                    <p>Admin: <code>admin</code> / <code>admin123</code></p>
+                    <p>Lecturer: <code>L001</code> / <code>lecturer123</code></p>
+                    <p>Student: <code>S001</code> / <code>student123</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-container" class="page">
+        <button id="sidebar-backdrop" class="sidebar-backdrop" aria-label="Close navigation"></button>
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="brand-mark">SM</span>
+                <div>
+                    <p class="sidebar-kicker">Academic Suite</p>
+                    <h2>SMS Panel</h2>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard" data-role="admin,lecturer,student">
+                    <span class="nav-symbol">DB</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="students" data-role="admin,lecturer">
+                    <span class="nav-symbol">ST</span>
+                    <span>Students</span>
+                </a>
+                <a href="#" class="nav-item" data-page="courses" data-role="admin,lecturer">
+                    <span class="nav-symbol">CR</span>
+                    <span>Courses</span>
+                </a>
+                <a href="#" class="nav-item" data-page="grades" data-role="admin,lecturer">
+                    <span class="nav-symbol">GR</span>
+                    <span>Grades</span>
+                </a>
+                <a href="#" class="nav-item" data-page="attendance" data-role="admin,lecturer">
+                    <span class="nav-symbol">AT</span>
+                    <span>Attendance</span>
+                </a>
+                <a href="#" class="nav-item" data-page="announcements" data-role="admin">
+                    <span class="nav-symbol">AN</span>
+                    <span>Announcements</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info-card">
+                    <p class="user-info-label">Signed in as</p>
+                    <div class="user-info" id="user-info"></div>
+                </div>
+                <button id="logout-btn" class="btn btn-outline btn-block">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-leading">
+                    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation">Menu</button>
+                    <div>
+                        <p class="page-kicker">Management workspace</p>
+                        <h1 id="page-title">Dashboard</h1>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="date-chip">
+                        <span class="date-chip-label">Today</span>
+                        <span id="current-date"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div id="dashboard-page" class="page-content">
+                <section class="hero-panel">
+                    <div>
+                        <span class="eyebrow">Overview</span>
+                        <h2>Keep your academic operations calm and visible.</h2>
+                        <p>Track enrollment, course activity, and daily academic updates from a single dashboard.</p>
+                    </div>
+                    <div class="hero-metrics">
+                        <div class="hero-metric">
+                            <span>Records synced</span>
+                            <strong>Local demo mode</strong>
+                        </div>
+                        <div class="hero-metric">
+                            <span>Workspace</span>
+                            <strong>Admin ready</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="stats-grid">
+                    <div class="stat-card tone-blue">
+                        <span class="stat-label">Total Students</span>
+                        <p id="total-students">0</p>
+                    </div>
+                    <div class="stat-card tone-green">
+                        <span class="stat-label">Active Students</span>
+                        <p id="active-students">0</p>
+                    </div>
+                    <div class="stat-card tone-gold">
+                        <span class="stat-label">Total Courses</span>
+                        <p id="total-courses">0</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-sections">
+                    <section class="section">
+                        <div class="section-heading">
+                            <span class="eyebrow">Feed</span>
+                            <h2>Recent Announcements</h2>
+                        </div>
+                        <div id="recent-announcements"></div>
+                    </section>
+                    <section class="section">
+                        <div class="section-heading">
+                            <div>
+                                <span class="eyebrow">Timeline</span>
+                                <h2>Upcoming Events</h2>
+                            </div>
+                            <div class="page-actions">
+                                <button class="btn btn-primary" onclick="showAddUpcomingEventModal()">Add Event</button>
+                            </div>
+                        </div>
+                        <div id="upcoming-events"></div>
+                    </section>
+                </div>
+            </div>
+
+            <div id="students-page" class="page-content">
+                <section class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">Enrollment</span>
+                            <h2>Student Directory</h2>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" onclick="showAddStudentModal()">Add Student</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Major</th>
+                                    <th>Year</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-list"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div id="courses-page" class="page-content">
+                <section class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">Curriculum</span>
+                            <h2>Course Catalog</h2>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" onclick="showAddCourseModal()">Add Course</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Name</th>
+                                    <th>Credits</th>
+                                    <th>Semester</th>
+                                    <th>Lecturer</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="course-list"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div id="grades-page" class="page-content">
+                <section class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">Assessment</span>
+                            <h2>Grade Records</h2>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" onclick="showAddGradeModal()">Add Grade</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Course</th>
+                                    <th>Grade</th>
+                                    <th>Points</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="grades-table"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div id="attendance-page" class="page-content">
+                <section class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">Tracking</span>
+                            <h2>Attendance Log</h2>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" onclick="showAddAttendanceModal()">Add Attendance</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Course</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendance-table"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <div id="announcements-page" class="page-content">
+                <section class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">Communication</span>
+                            <h2>Announcements Board</h2>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" onclick="showNewAnnouncementModal()">New Announcement</button>
+                        </div>
+                    </div>
+                    <div id="announcements-list"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title"></h3>
+                <button class="modal-close" type="button" aria-label="Close dialog">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-content"></div>
+            <div class="modal-footer">
+                <button class="btn btn-outline modal-cancel" type="button">Cancel</button>
+                <button class="btn btn-primary modal-confirm" type="button">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
